@@ -259,6 +259,79 @@ let currentQuestion = 0;
 let score = 0;
 let answered = false;
 
+// ========================================
+// ЗВУКОВЫЕ ЭФФЕКТЫ
+// ========================================
+
+let audioContext = null;
+
+function playAnswerSound(correct) {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    function playTone(frequency, start, duration, volume) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        now + start
+      );
+
+      gain.gain.setValueAtTime(
+        0.001,
+        now + start
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        now + start + 0.02
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        now + start + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(now + start);
+      oscillator.stop(now + start + duration + 0.03);
+    }
+
+    if (correct) {
+      // Праздничный победный звук 🎉
+      playTone(523.25, 0, 0.18, 0.25);
+      playTone(659.25, 0.16, 0.18, 0.25);
+      playTone(783.99, 0.32, 0.35, 0.3);
+      playTone(1046.5, 0.48, 0.45, 0.25);
+    } else {
+      // Забавный звук неправильного ответа 😂
+      playTone(300, 0, 0.25, 0.25);
+      playTone(220, 0.18, 0.4, 0.25);
+    }
+
+  } catch (error) {
+    console.log("Звук недоступен:", error);
+  }
+}
+
 const $ = id => document.getElementById(id);
 
 // ========================================
@@ -360,6 +433,9 @@ function selectAnswer(index) {
   if (correct) {
     score++;
   }
+
+  // ВОСПРОИЗВОДИМ ЗВУК ОТВЕТА
+  playAnswerSound(correct);
 
   buttons.forEach((button, i) => {
     button.disabled = true;
