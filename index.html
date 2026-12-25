@@ -1,0 +1,178 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17112f">
+  <meta name="description" content="Библиотечный беспредел 2027 — новогодняя викторина для библиотекарей!">
+  <title>Библиотечный беспредел 2027 📚</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div id="snow" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+
+    <section class="screen active" id="startScreen">
+
+      <div class="top-decoration">📚 🎄 📖 🎅 📚</div>
+
+      <div class="year">2027</div>
+
+      <h1 class="main-title">
+        БИБЛИОТЕЧНЫЙ
+        <span>БЕСПРЕДЕЛ!</span>
+      </h1>
+
+      <p class="subtitle">
+        Книги всё помнят.<br>
+        Библиотекари — почти всё.<br>
+        Особенно кто не вернул журнал!
+      </p>
+
+      <div class="book-decoration">
+        📚 📕 📗 📘 📙
+      </div>
+
+      <div class="intro-card">
+        <p>🎯 20 библиотечных испытаний</p>
+        <p>😂 20 поводов посмеяться</p>
+        <p>🧠 80 вариантов ответа</p>
+        <p>🥂 100% новогоднего настроения</p>
+      </div>
+
+      <button class="primary-button" id="startButton">
+        🎄 НАЧАТЬ БИБЛИОТЕЧНЫЙ БЕСПРЕДЕЛ!
+      </button>
+
+      <p class="small-note">
+        Внимание! Все совпадения с реальными библиотекарями не случайны.
+      </p>
+
+    </section>
+
+    <!-- ЭКРАН ВОПРОСОВ -->
+
+    <section class="screen" id="quizScreen">
+
+      <header class="quiz-header">
+
+        <div class="header-title">
+          📚 БИБЛИОТЕЧНЫЙ БЕСПРЕДЕЛ — 2027
+        </div>
+
+        <div class="progress-info">
+          <span id="questionCounter">ВОПРОС 1 ИЗ 20</span>
+          <span id="scoreCounter">⭐ 0 правильных</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+      </header>
+
+      <article class="question-card">
+
+        <div class="question-number" id="questionNumber">
+          ВОПРОС №1
+        </div>
+
+        <h2 class="question-category" id="questionCategory"></h2>
+
+        <h3 class="question-text" id="questionText"></h3>
+
+        <div class="answers" id="answersContainer"></div>
+
+        <div class="feedback hidden" id="feedback">
+
+          <div class="feedback-title" id="feedbackTitle"></div>
+
+          <p id="feedbackComment"></p>
+
+        </div>
+
+        <button class="primary-button next-button hidden" id="nextButton">
+          СЛЕДУЮЩИЙ ВОПРОС →
+        </button>
+
+      </article>
+
+      <p class="bottom-note">
+        📖 Тишина в библиотеке закончилась. Начался корпоратив!
+      </p>
+
+    </section>
+
+    <!-- ФИНАЛ -->
+
+    <section class="screen" id="finalScreen">
+
+      <div class="final-decoration">🎉 📚 🎄 🥂 🎁</div>
+
+      <div class="final-year">2027</div>
+
+      <h1 class="final-title">
+        ПОЗДРАВЛЯЕМ!
+        <span>КНИЖНЫЙ БЕСПРЕДЕЛ ПРЕОДОЛЕН!</span>
+      </h1>
+
+      <p class="final-subtitle">
+        Вы прошли 20 библиотечных испытаний.
+        Даже электронный каталог вами гордится!
+      </p>
+
+      <div class="result-card">
+
+        <div class="result-label">ВАШ РЕЗУЛЬТАТ</div>
+
+        <div class="result-score">
+          <span id="finalScore">0</span>
+          <small>/ 20</small>
+        </div>
+
+        <div class="result-percent" id="finalPercent">0%</div>
+
+        <div class="result-message" id="resultMessage"></div>
+
+      </div>
+
+      <div class="final-wish">
+        ❤️ Пусть в новом году книги находятся,
+        читатели возвращают их вовремя,
+        отчёты заполняются сами,
+        компьютеры не зависают,
+        а в коллективе всегда царят дружба,
+        радость и хорошее настроение!
+      </div>
+
+      <button class="primary-button" id="restartButton">
+        🔄 ПРОЙТИ ЕЩЁ РАЗ
+      </button>
+
+      <button class="share-button" id="shareButton">
+        🎉 ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ
+      </button>
+
+      <p class="small-note">
+        С Новым годом, дорогие хранители книжных сокровищ!
+      </p>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
